@@ -6,9 +6,27 @@ const STATUS_WAITING_NEW_FOR_PARTS_ORDER = 5596962 // Ждем NEW (заказа
 const STATUS_WAITING_NEW_FOR_PARTS_DELIVERY = 5596963 // Ждем NEW (детали заказаны)
 const STATUS_WAITING_NEW_FOR_CLIENT_ARRIVAL = 5596961 // Ждем NEW клиента (все есть)
 
-const CAR_PICKED_UP_STATUS_ID_CZ = 4280182 // Авто забрали CZ
+export const CAR_PICKED_UP_STATUS_ID_CZ = 4280182 // Авто забрали CZ
 export const CAR_PICKED_UP_STATUS_ID_RU = 5569527 // Авто забрали RU
+export const CAR_PICKED_UP_STATUS_ID_UA = 6267860 // Авто забрали UA
+export const CAR_PICKED_UP_STATUS_ID_EN = 6267861 // Авто забрали EN
 export const CAR_PICKED_UP_NO_MESSAGE_STATUS_ID = 5596551 // Авто забрали, сообщение не отправляем
+
+export type FollowupLanguage = 'cz' | 'ru' | 'ua' | 'en'
+
+export const CAR_PICKED_UP_STATUS_LANGUAGE: Record<
+  number,
+  FollowupLanguage | undefined
+> = {
+  [CAR_PICKED_UP_STATUS_ID_CZ]: 'cz',
+  [CAR_PICKED_UP_STATUS_ID_RU]: 'ru',
+  [CAR_PICKED_UP_STATUS_ID_UA]: 'ua',
+  [CAR_PICKED_UP_STATUS_ID_EN]: 'en',
+}
+
+export const CAR_PICKED_UP_STATUS_IDS = Object.keys(
+  CAR_PICKED_UP_STATUS_LANGUAGE
+).map(Number)
 
 export const STATUS_NOT_RELEVANT = 3543295 // Не актуально
 
@@ -26,11 +44,6 @@ const INVITATION_STATUS_ID_RU = 4356503 // приглашение RU
 const CLIENT_CONVERTED_STATUS_ID = 4324936 // конвертнулся в клиента (отключить напоминалки)
 const DISABLE_REMINDERS_STATUS_ID = 4324967 // выключить напоминалки (отключить напоминалки)
 const DISABLE_INVITATION_STATUS_ID = 4356504 // выключить приглашение (отключить приглашение)
-
-export const CAR_PICKED_UP_STATUS_IDS = [
-  CAR_PICKED_UP_STATUS_ID_CZ,
-  CAR_PICKED_UP_STATUS_ID_RU,
-]
 
 export const TARGET_STATUS_IDS = [STATUS_WAITING_FOR_PARTS_ORDER, STATUS_WAITING_FOR_CLIENT_ARRIVAL, STATUS_WAITING_FOR_PARTS_DELIVERY,
 STATUS_WAITING_NEW_FOR_PARTS_ORDER, STATUS_WAITING_NEW_FOR_PARTS_DELIVERY, STATUS_WAITING_NEW_FOR_CLIENT_ARRIVAL

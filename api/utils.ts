@@ -73,39 +73,114 @@ function addDaysToYmd({
 
 export function getPragueFollowupSendAt({
   baseDateString,
-  daysToAdd,
 }: {
   baseDateString?: string
-  daysToAdd: number
 }) {
   const timeZone = 'Europe/Prague'
-  const baseDate = baseDateString ? new Date(baseDateString) : new Date()
 
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(baseDate)
+  const baseDate = baseDateString
+    ? new Date(baseDateString)
+    : new Date()
 
-  const year = Number(parts.find(part => part.type === 'year')?.value)
-  const month = Number(parts.find(part => part.type === 'month')?.value)
-  const day = Number(parts.find(part => part.type === 'day')?.value)
+  const targetDate = new Date(
+    baseDate.getTime() + 2 * 60 * 60 * 1000
+  )
 
-  const targetYmd = addDaysToYmd({
-    year,
-    month,
-    day,
-    days: daysToAdd,
-  })
+  const getPragueParts = (date: Date) => {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone,
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+    }).formatToParts(date)
 
-  return makeZonedDateTimeUtc({
-    ...targetYmd,
-    hour: 14,
-    minute: 0,
-    timeZone,
-  }).toISOString()
+    const getPart = (type: string) =>
+      Number(parts.find(part => part.type === type)?.value)
+
+    return {
+      year: getPart('year'),
+      month: getPart('month'),
+      day: getPart('day'),
+      hour: getPart('hour'),
+      minute: getPart('minute'),
+      second: getPart('second'),
+    }
+  }
+
+  const base = getPragueParts(baseDate)
+  const target = getPragueParts(targetDate)
+
+  const isNextDay =
+    base.year !== target.year ||
+    base.month !== target.month ||
+    base.day !== target.day
+
+  const isAfter20 =
+    target.hour > 20 ||
+    (target.hour === 20 &&
+      (target.minute > 0 ||
+        target.second > 0 ||
+        targetDate.getUTCMilliseconds() > 0))
+
+  if (isAfter20 || isNextDay) {
+    const tomorrow = addDaysToYmd({
+      year: base.year,
+      month: base.month,
+      day: base.day,
+      days: 1,
+    })
+
+    return makeZonedDateTimeUtc({
+      ...tomorrow,
+      hour: 9,
+      minute: 0,
+      timeZone,
+    }).toISOString()
+  }
+
+  return targetDate.toISOString()
 }
+
+// TODO: remove if changes in Dec 18 is validated and works as expected
+// export function getPragueFollowupSendAt({
+//   baseDateString,
+//   daysToAdd,
+// }: {
+//   baseDateString?: string
+//   daysToAdd: number
+// }) {
+//   const timeZone = 'Europe/Prague'
+//   const baseDate = baseDateString ? new Date(baseDateString) : new Date()
+
+//   const parts = new Intl.DateTimeFormat('en-CA', {
+//     timeZone,
+//     year: 'numeric',
+//     month: '2-digit',
+//     day: '2-digit',
+//   }).formatToParts(baseDate)
+
+//   const year = Number(parts.find(part => part.type === 'year')?.value)
+//   const month = Number(parts.find(part => part.type === 'month')?.value)
+//   const day = Number(parts.find(part => part.type === 'day')?.value)
+
+//   const targetYmd = addDaysToYmd({
+//     year,
+//     month,
+//     day,
+//     days: daysToAdd,
+//   })
+
+//   return makeZonedDateTimeUtc({
+//     ...targetYmd,
+//     hour: 14,
+//     minute: 0,
+//     timeZone,
+//   }).toISOString()
+// }
 
 export function mapLeadClientDetails(lead: {
   client?: {

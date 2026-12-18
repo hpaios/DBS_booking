@@ -1,4 +1,4 @@
-import { CAR_PICKED_UP_STATUS_ID_RU } from '../constants.js'
+import { CAR_PICKED_UP_STATUS_ID_CZ, CAR_PICKED_UP_STATUS_ID_EN, CAR_PICKED_UP_STATUS_ID_RU, CAR_PICKED_UP_STATUS_ID_UA } from '../constants.js'
 
 export function buildReminderMessage({
   reminderType,
@@ -91,32 +91,82 @@ export function buildReminderMessage({
         `Těšíme se na Vaši návštěvu!`,
       ].join('\n')
 
-      case 'car_picked_up_2d':
-        if (statusId === CAR_PICKED_UP_STATUS_ID_RU) {
-          return [
-          `Добрый день, ${formattedName}.`,
-          ``,
-          `Спасибо, что выбрали DBS.`,
-          `Хотел узнать, всё ли прошло так, как Вы ожидали, и остались ли Вы довольны нашим сервисом?`,
-          `Если появятся какие-либо вопросы или потребуется наша помощь, всегда буду рад помочь.`,
-          ``,
-          `С уважением,`,
-          `Илья`,
-          `DBS`,
-          ].join('\n')
-        }
+      // case 'car_picked_up_2d':
+      //   if (statusId === CAR_PICKED_UP_STATUS_ID_RU) {
+      //     return [
+      //     `Добрый день, ${formattedName}.`,
+      //     ``,
+      //     `Спасибо, что выбрали DBS.`,
+      //     `Хотел узнать, всё ли прошло так, как Вы ожидали, и остались ли Вы довольны нашим сервисом?`,
+      //     `Если появятся какие-либо вопросы или потребуется наша помощь, всегда буду рад помочь.`,
+      //     ``,
+      //     `С уважением,`,
+      //     `Илья`,
+      //     `DBS`,
+      //     ].join('\n')
+      //   }
       
-        return [
-          `Dobrý den, ${formattedName}.`,
-          ``,
-          `Děkujeme, že jste si vybral DBS.`,
-          `Jen jsem se chtěl zeptat, zda vše proběhlo podle Vašich očekávání a zda bylo vše v pořádku.`,
-          `Pokud budete mít jakékoliv dotazy nebo budete potřebovat naši pomoc, kdykoliv se na nás můžete obrátit.`,
-          ``,
-          `S pozdravem,`,
-          `Ilja`,
-          `DBS`,
-        ].join('\n')
+      //   return [
+      //     `Dobrý den, ${formattedName}.`,
+      //     ``,
+      //     `Děkujeme, že jste si vybral DBS.`,
+      //     `Jen jsem se chtěl zeptat, zda vše proběhlo podle Vašich očekávání a zda bylo vše v pořádku.`,
+      //     `Pokud budete mít jakékoliv dotazy nebo budete potřebovat naši pomoc, kdykoliv se na nás můžete obrátit.`,
+      //     ``,
+      //     `S pozdravem,`,
+      //     `Ilja`,
+      //     `DBS`,
+      //   ].join('\n')
+      case 'car_picked_up_2d': {
+      const reviewUrl = 'https://g.page/r/CUICTF8R1LVfEAE/review'
+
+      switch (Number(statusId)) {
+        case CAR_PICKED_UP_STATUS_ID_RU:
+          return [
+            `Добрый день, ${formattedName}! Спасибо, что доверили нам свой автомобиль.`,
+            ``,
+            `Всё ли в порядке после визита? Если что-то не так, просто ответьте на это сообщение, и мы всё решим.`,
+            ``,
+            `Если всё понравилось, будем очень благодарны за короткий отзыв: ${reviewUrl}`,
+            ``,
+            `Команда DBS`,
+          ].join('\n')
+
+        case CAR_PICKED_UP_STATUS_ID_UA:
+          return [
+            `Добрий день, ${formattedName}! Дякуємо, що довірили нам свій автомобіль.`,
+            ``,
+            `Чи все гаразд після візиту? Якщо щось не так, просто дайте відповідь на це повідомлення, і ми все вирішимо.`,
+            ``,
+            `Якщо все сподобалося, будемо дуже вдячні за короткий відгук: ${reviewUrl}`,
+            ``,
+            `Команда DBS`,
+          ].join('\n')
+
+        case CAR_PICKED_UP_STATUS_ID_EN:
+          return [
+            `Hello ${formattedName}, thank you for trusting us with your car.`,
+            ``,
+            `Is everything fine since your visit? If not, just reply to this message and we'll sort it out.`,
+            ``,
+            `If you were happy with our work, we'd really appreciate a short review: ${reviewUrl}`,
+            ``,
+            `The DBS Team`,
+          ].join('\n')
+
+        case CAR_PICKED_UP_STATUS_ID_CZ:
+        default:
+          return [
+            `Dobrý den, ${formattedName}, děkujeme, že jste nám svěřili svůj vůz.`,
+            ``,
+            `Je po návštěvě vše v pořádku? Pokud ne, stačí odpovědět na tuto zprávu a vše vyřešíme.`,
+            ``,
+            `Pokud jste byli spokojeni, budeme moc rádi za krátké hodnocení: ${reviewUrl}`,
+            ``,
+            `Tým DBS`,
+          ].join('\n')
+      }
+    }
   
     default:
       return [
