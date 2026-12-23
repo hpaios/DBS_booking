@@ -285,100 +285,6 @@ async function handleOrderStatusChanged(
     })
   }
 
-  // if (CAR_PICKED_UP_STATUS_IDS.includes(Number(webhookNewStatusId))) {
-  //   if (!orderId) {
-  //     return res.status(400).json({
-  //       ok: false,
-  //       error: 'Missing orderId',
-  //     })
-  //   }
-  
-  //   try {
-
-  //     const order = await getOrderById(orderId)
-  
-  //     const clientId = order?.client?.id
-  //     const fullName =
-  //       order?.client?.first_name ||
-  //       order?.client?.name ||
-  //       'zákazníku'
-  
-  //     const phone = normalizePhone(order?.client?.phone?.[0])
-  
-  //     if (!phone) {
-  //       return res.status(200).json({
-  //         ok: true,
-  //         ignored: true,
-  //         reason: 'Phone not found in order details',
-  //         orderId,
-  //         clientId,
-  //       })
-  //     }
-  
-  //     const sendAt = getPragueFollowupSendAt({
-  //       baseDateString: payload.created_at,
-  //       daysToAdd: 2,
-  //     })
-  
-  //     if (new Date(sendAt).getTime() <= Date.now()) {
-  //       return res.status(200).json({
-  //         ok: true,
-  //         ignored: true,
-  //         reason: 'send_at is already in the past',
-  //         orderId,
-  //         sendAt,
-  //       })
-  //     }
-  
-  //     const reminderToSave = {
-  //       order_id: orderId,
-  //       client_id: clientId,
-  //       phone,
-  //       status_id: Number(webhookNewStatusId),
-  //       reminder_type: 'car_picked_up_2d',
-  //       send_at: sendAt,
-  //       booking_at: order?.scheduled_for || null,
-  //       client_name: fullName,
-  //       message_sent: false,
-  //     }
-  
-  //     const { error } = await supabase
-  //       .from('order_reminders')
-  //       .upsert(reminderToSave, {
-  //         onConflict: 'order_id,reminder_type',
-  //       })
-  
-  //     if (error) {
-  //       throw error
-  //     }
-  
-  //     return res.status(200).json({
-  //       ok: true,
-  //       event: payload.event_name,
-  //       type: 'car_picked_up_2d',
-  //       orderId,
-  //       clientId,
-  //       phone,
-  //       sendAt,
-  //       scheduled: true,
-  //     })
-  //   } catch (error) {
-  //     if (axios.isAxiosError(error)) {
-  //       console.error('Car picked up followup axios error:', {
-  //         message: error.message,
-  //         status: error.response?.status,
-  //         data: error.response?.data,
-  //       })
-  //     } else {
-  //       console.error('Car picked up followup unexpected error:', error)
-  //     }
-  
-  //     return res.status(500).json({
-  //       ok: false,
-  //       error: 'Car picked up followup processing failed',
-  //     })
-  //   }
-  // }
     if (CAR_PICKED_UP_STATUS_IDS.includes(Number(webhookNewStatusId))) {
     if (!orderId) {
       return res.status(400).json({
@@ -504,25 +410,6 @@ async function handleOrderStatusChanged(
   }
 
   try {
-    // const { data: existingReminders, error: existingError } = await supabase
-    // .from('order_reminders')
-    // .select('id, order_id, reminder_type, message_sent')
-    // .eq('order_id', orderId)
-    // .limit(1)
-
-    // if (existingError) {
-    //   throw existingError
-    // }
-
-    // if (existingReminders && existingReminders.length > 0) {
-    //   return res.status(200).json({
-    //     ok: true,
-    //     ignored: true,
-    //     reason: 'reminders already scheduled for this order',
-    //     orderId,
-    //   })
-    // }
-
     const order = await getOrderById(orderId)
 
     const statusId = order?.status?.id

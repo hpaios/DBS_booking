@@ -91,79 +91,30 @@ export function buildReminderMessage({
         `Těšíme se na Vaši návštěvu!`,
       ].join('\n')
 
-      // case 'car_picked_up_2d':
-      //   if (statusId === CAR_PICKED_UP_STATUS_ID_RU) {
-      //     return [
-      //     `Добрый день, ${formattedName}.`,
-      //     ``,
-      //     `Спасибо, что выбрали DBS.`,
-      //     `Хотел узнать, всё ли прошло так, как Вы ожидали, и остались ли Вы довольны нашим сервисом?`,
-      //     `Если появятся какие-либо вопросы или потребуется наша помощь, всегда буду рад помочь.`,
-      //     ``,
-      //     `С уважением,`,
-      //     `Илья`,
-      //     `DBS`,
-      //     ].join('\n')
-      //   }
-      
-      //   return [
-      //     `Dobrý den, ${formattedName}.`,
-      //     ``,
-      //     `Děkujeme, že jste si vybral DBS.`,
-      //     `Jen jsem se chtěl zeptat, zda vše proběhlo podle Vašich očekávání a zda bylo vše v pořádku.`,
-      //     `Pokud budete mít jakékoliv dotazy nebo budete potřebovat naši pomoc, kdykoliv se na nás můžete obrátit.`,
-      //     ``,
-      //     `S pozdravem,`,
-      //     `Ilja`,
-      //     `DBS`,
-      //   ].join('\n')
       case 'car_picked_up_2d': {
-      const reviewUrl = 'https://g.page/r/CUICTF8R1LVfEAE/review'
 
       switch (Number(statusId)) {
         case CAR_PICKED_UP_STATUS_ID_RU:
           return [
-            `Добрый день, ${formattedName}! Спасибо, что доверили нам свой автомобиль.`,
-            ``,
-            `Всё ли в порядке после визита? Если что-то не так, просто ответьте на это сообщение, и мы всё решим.`,
-            ``,
-            `Если всё понравилось, будем очень благодарны за короткий отзыв: ${reviewUrl}`,
-            ``,
-            `Команда DBS`,
+            `Здравствуйте! Спасибо, что заехали к нам в сервис. С машиной всё в порядке? Если нет, просто ответьте на это сообщение, и мы всё решим. Будем очень рады короткому отзыву в Google: https://g.page/r/CUICTF8R1LVfEAE/review. Команда DBS.`,
           ].join('\n')
 
         case CAR_PICKED_UP_STATUS_ID_UA:
           return [
-            `Добрий день, ${formattedName}! Дякуємо, що довірили нам свій автомобіль.`,
-            ``,
-            `Чи все гаразд після візиту? Якщо щось не так, просто дайте відповідь на це повідомлення, і ми все вирішимо.`,
-            ``,
-            `Якщо все сподобалося, будемо дуже вдячні за короткий відгук: ${reviewUrl}`,
-            ``,
-            `Команда DBS`,
+            `Доброго дня! Дякуємо, що завітали до нашого сервісу. З авто все гаразд? Якщо ні, просто дайте відповідь на це повідомлення, і ми все вирішимо. Будемо дуже раді короткому відгуку в Google: https://g.page/r/CUICTF8R1LVfEAE/review. Команда DBS.`,
           ].join('\n')
 
         case CAR_PICKED_UP_STATUS_ID_EN:
           return [
-            `Hello ${formattedName}, thank you for trusting us with your car.`,
-            ``,
-            `Is everything fine since your visit? If not, just reply to this message and we'll sort it out.`,
-            ``,
-            `If you were happy with our work, we'd really appreciate a short review: ${reviewUrl}`,
-            ``,
-            `The DBS Team`,
+            `Hello! Thank you for visiting our service. Is everything all right with your car? If not, just reply to this message and we'll sort it out. We'd really appreciate a short Google review: https://g.page/r/CUICTF8R1LVfEAE/review. DBS Team.`,
           ].join('\n')
 
         case CAR_PICKED_UP_STATUS_ID_CZ:
         default:
           return [
-            `Dobrý den, ${formattedName}, děkujeme, že jste nám svěřili svůj vůz.`,
-            ``,
-            `Je po návštěvě vše v pořádku? Pokud ne, stačí odpovědět na tuto zprávu a vše vyřešíme.`,
-            ``,
-            `Pokud jste byli spokojeni, budeme moc rádi za krátké hodnocení: ${reviewUrl}`,
-            ``,
-            `Tým DBS`,
+              `Dobrý den, děkujeme za návštěvu našeho servisu. 
+              Je s vozem vše v pořádku? Pokud ne, stačí odpovědět na tuto zprávu a vše vyřešíme.
+              Budeme moc rádi za krátké hodnocení na Googlu: https://g.page/r/CUICTF8R1LVfEAE/review. Tým DBS.`,
           ].join('\n')
       }
     }
